@@ -1,0 +1,26 @@
+{
+ "points": [
+  {
+   "fraction": 0.1,
+   "n_defect_labels": 3,
+   "eval_auc": 0.9906249999999999
+  },
+  {
+   "fraction": 0.25,
+   "n_defect_labels": 6,
+   "eval_auc": 1.0
+  },
+  {
+   "fraction": 0.5,
+   "n_defect_labels": 12,
+   "eval_auc": 0.9968750000000001
+  },
+  {
+   "fraction": 1.0,
+   "n_defect_labels": 25,
+   "eval_auc": 1.0
+  }
+ ],
+ "autoencoder_auc": 0.8781249999999999,
+ "arch": "resnet18"
+}

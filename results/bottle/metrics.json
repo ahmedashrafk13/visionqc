@@ -1,0 +1,39 @@
+{
+ "category": "bottle",
+ "eval_images": 42,
+ "eval_good": 10,
+ "eval_defective": 32,
+ "supervised": {
+  "roc_auc": 0.9781249999999999,
+  "avg_precision": 0.9934743641774892,
+  "f1": 0.9508196721311475,
+  "precision": 1.0,
+  "recall": 0.90625,
+  "accuracy": 0.9285714285714286,
+  "threshold": 0.5,
+  "confusion": {
+   "tn": 10,
+   "fp": 0,
+   "fn": 3,
+   "tp": 29
+  },
+  "ms_per_image": 31.05
+ },
+ "autoencoder": {
+  "roc_auc": 0.8781249999999999,
+  "avg_precision": 0.9623208528206728,
+  "f1": 0.7692307692307693,
+  "precision": 1.0,
+  "recall": 0.625,
+  "accuracy": 0.7142857142857143,
+  "threshold": 0.20856326818466187,
+  "confusion": {
+   "tn": 10,
+   "fp": 0,
+   "fn": 12,
+   "tp": 20
+  },
+  "ms_per_image": 35.52
+ },
+ "supervised_arch": "resnet18"
+}

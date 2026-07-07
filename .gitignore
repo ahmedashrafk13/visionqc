@@ -1,0 +1,17 @@
+# environments & build artifacts
+.venv/
+.wheels/
+__pycache__/
+*.pyc
+
+# data & model weights (retrain via run_pipeline.ps1 — see README)
+data/
+checkpoints/
+
+# runtime logs
+*.log
+*.err
+.streamlit/
+
+# machine-specific absolute paths (regenerated deterministically from SEED)
+results/**/splits.json
