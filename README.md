@@ -18,7 +18,7 @@ Manual visual inspection misses 20–30% of defects and doesn't scale. Automated
 
 ## Results
 
-All numbers are measured on a **shared, held-out evaluation set that no model ever saw during training, validation, or tuning** (see [Evaluation protocol](#-leakage-free-evaluation-protocol)).
+All numbers are measured on a **shared, held-out evaluation set that no model ever saw during training, validation, or tuning** (see [Evaluation protocol](#leakage-free-evaluation-protocol)).
 
 | Category | Eval set | Model | ROC-AUC | F1 | Recall | Precision | ms/img¹ |
 |---|---|---|---|---|---|---|---|
