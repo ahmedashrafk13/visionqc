@@ -1,4 +1,4 @@
-# 🔍 VisionQC — Industrial Defect Detection: Supervised vs Unsupervised
+# VisionQC — Industrial Defect Detection: Supervised vs Unsupervised
 
 **Do you need labelled defects to automate visual quality control — or can you train on good parts alone?**
 
@@ -6,7 +6,7 @@ VisionQC answers that question with a rigorous, leakage-free head-to-head on [MV
 
 Manual visual inspection misses 20–30% of defects and doesn't scale. Automated optical inspection is a multi-billion-dollar market — but the factories that need it most have a paradox: **a new production line has zero labelled defect images to train on.** This project quantifies exactly what that constraint costs, and what to do about it.
 
-| | 🎓 Supervised | 🕵️ Unsupervised |
+| | Supervised | Unsupervised |
 |---|---|---|
 | Model | ImageNet-pretrained ResNet-18 / EfficientNet-B0, fine-tuned | Convolutional autoencoder (SSIM + L2), trained from scratch |
 | Needs defect examples? | **Yes** | **No — good parts only** |
@@ -16,7 +16,7 @@ Manual visual inspection misses 20–30% of defects and doesn't scale. Automated
 
 ---
 
-## 📊 Results
+## Results
 
 All numbers are measured on a **shared, held-out evaluation set that no model ever saw during training, validation, or tuning** (see [Evaluation protocol](#-leakage-free-evaluation-protocol)).
 
@@ -38,7 +38,7 @@ All numbers are measured on a **shared, held-out evaluation set that no model ev
 - **Grid (subtle texture, only 22 defect labels available):** the autoencoder catches **2× more defects than supervised at their deployed thresholds** (67% vs 33% recall), even though supervised ranks better by AUC. With very few labels, unsupervised is genuinely competitive.
 - **Screw (hardest: tiny scratches on a rotating part):** supervised reaches 0.992 AUC, while the plain autoencoder's factory-calibrated threshold catches only 11% of defects. **This is where labels earn their cost.**
 
-### 📈 Data-efficiency study — how many labels do you actually need?
+### Data-efficiency study — how many labels do you actually need?
 
 The bottle classifier retrained with a fraction of the available defect labels, scored each time on the same eval set:
 
@@ -50,7 +50,7 @@ The bottle classifier retrained with a fraction of the available defect labels, 
 
 **Six labelled defect photos were enough for perfect detection.** Combined with the autoencoder's 0.878 zero-label floor, this defines a concrete deployment roadmap: ship the label-free autoencoder on day one, harvest the defects it flags, fine-tune a supervised model within the first handful of caught defects.
 
-### 🔬 Explainability — where each model looks
+### Explainability — where each model looks
 
 Top row: input parts. Middle: Grad-CAM from the supervised classifier. Bottom: autoencoder reconstruction-error heatmap. Both localise real defects without any pixel-level supervision:
 
@@ -60,7 +60,7 @@ ROC curves and score-distribution plots for every category are in [`results/<cat
 
 ---
 
-## 🧪 Leakage-free evaluation protocol
+## Leakage-free evaluation protocol
 
 MVTec AD ships defect images **only in its test set**, so naïve supervised-vs-unsupervised comparisons silently leak test data. The protocol here:
 
@@ -74,7 +74,7 @@ Splits are deterministic (seeded) and saved to `results/<category>/splits.json` 
 
 ---
 
-## 🏗️ Technical design
+## Technical design
 
 ### Supervised classifier (`src/models/supervised.py`, `src/train_supervised.py`)
 - ImageNet-pretrained **ResNet-18** or **EfficientNet-B0**, full fine-tune
@@ -101,7 +101,7 @@ Splits are deterministic (seeded) and saved to `results/<category>/splits.json` 
 
 ---
 
-## 🖥️ Live demo
+## Live demo
 
 ```bash
 streamlit run app.py
@@ -114,7 +114,7 @@ Three tabs:
 
 ---
 
-## 🚀 Reproduce everything
+## Reproduce everything
 
 ```powershell
 # 1. environment (Python 3.12)
@@ -141,7 +141,7 @@ Trains in minutes per category on a 4 GB laptop GPU (mixed precision); CPU works
 
 `scripts/smoke_test.py` verifies the full inference path (both models + Grad-CAM + heatmaps) for every trained category.
 
-## 🗂️ Project layout
+## Project layout
 
 ```
 visionqc/
@@ -169,14 +169,14 @@ visionqc/
 └── results/<category>/           # metrics.json, splits.json, histories, figures/
 ```
 
-## ⚠️ Known limitations & future work
+## Known limitations & future work
 
 - The plain autoencoder is a deliberate baseline for the *paradigm* comparison; modern memory-bank methods (PatchCore, PaDiM) would raise the unsupervised numbers and drop into the same protocol unchanged.
 - Grid's supervised classifier ranks well (0.879 AUC) but its default 0.5 operating threshold is conservative — threshold tuning on validation data would trade precision for recall.
 - Eval sets are small (41–82 images) because MVTec AD's test sets are small and half is reserved for supervised training; confidence intervals are accordingly wide.
 - Natural extensions: ONNX/TensorRT export for edge deployment, all 15 MVTec categories, pixel-level localisation scoring (PRO metric) against the ground-truth masks the dataset provides.
 
-## 📜 Dataset license & citation
+## Dataset license & citation
 
 MVTec AD is released under **CC BY-NC-SA 4.0** (non-commercial research use).
 
